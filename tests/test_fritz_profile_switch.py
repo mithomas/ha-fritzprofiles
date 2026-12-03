@@ -9,6 +9,7 @@ import pytest
 from custom_components.ha_fritzprofiles.fritz_profile_switch import (
     DATA_CELL_COLUMNS,
     INVALID_SID,
+    FritzProfileDevice,
     FritzProfileDeviceData,
     FritzProfileSwitch,
     _get_sid_challenge,
@@ -131,6 +132,78 @@ def test_load_device_profiles_parses_html():
 
     assert any(device.name == "iPhone" for device in devices)
     assert profiles["filtprof1"] == "Standard"
+
+
+@pytest.mark.parametrize(
+    ("html", "expected_devices", "expected_profiles"),
+    [
+        (
+            """
+            <table id="uiDevices">
+              <tr class="separator"><td colspan="5"><p>Heimnetz</p></td></tr>
+              <tr>
+                <td title="All other devices">All other devices</td>
+                <td></td><td>Unlimited</td><td>Unlimited</td><td>Standard</td>
+              </tr>
+              <tr>
+                <td title="iPhone">iPhone</td>
+                <td></td><td>Unlimited</td>
+                <td>
+                  <select name="profile:landevice7506">
+                    <option value="filtprof1" selected>Standard</option>
+                    <option value="filtprof3">Unlimited</option>
+                  </select>
+                </td>
+                <td></td>
+              </tr>
+            </table>
+            """,
+            [
+                FritzProfileDevice(
+                    id="landevice7506", name="iPhone", profile_id="filtprof1"
+                )
+            ],
+            {"filtprof1": "Standard", "filtprof3": "Unlimited"},
+        ),
+        (
+            "<html><body><table id='uiDevices'></table></body></html>",
+            [],
+            {},
+        ),
+        (
+            """
+            <table id="uiDevices">
+              <tr>
+                <td title="Laptop">Laptop</td>
+                <td></td><td>Unlimited</td><td>Unlimited</td>
+                <td>
+                  <select name="profile:landevice1234">
+                    <option value="filtprof1" selected>Standard</option>
+                  </select>
+                </td>
+              </tr>
+            </table>
+            """,
+            [
+                FritzProfileDevice(
+                    id="landevice1234", name="Laptop", profile_id="filtprof1"
+                )
+            ],
+            {"filtprof1": "Standard"},
+        ),
+    ],
+)
+def test_load_device_profiles_issue_410_regression(
+    html, expected_devices, expected_profiles
+):
+    """Regression test for issue #410: avoid UnboundLocalError for profiles_by_id."""
+    client = FritzProfileSwitch("http://fritz.box", "user", "pass")
+
+    with patch.object(client, "_load_device_profile_rawdata", return_value=html):
+        devices, profiles = client._load_device_profiles()  # noqa: SLF001
+
+    assert devices == expected_devices
+    assert profiles == expected_profiles
 
 
 def test_load_device_profile_rawdata_posts():
