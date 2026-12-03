@@ -1,0 +1,21 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Es ist nur eine einzige Instanz erlaubt."
+    },
+    "error": {
+      "auth": "Benutzername/Passwort ist falsch."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "password": "Passwort",
+          "url": "URL",
+          "username": "Benutzername"
+        },
+        "description": "Wenn du Hilfe bei der Konfiguration benötigst, schau in die Dokumentation unter {docs_url}.",
+        "title": "FRITZ!Box-Zugangsprofile"
+      }
+    }
+  }
+}
