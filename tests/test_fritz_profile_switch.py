@@ -11,6 +11,8 @@ from custom_components.ha_fritzprofiles.fritz_profile_switch import (
     INVALID_SID,
     FritzProfileDeviceData,
     FritzProfileSwitch,
+    _calculate_md5_response,
+    _calculate_pbkdf2_response,
     _get_sid_challenge,
     _is_data_cell,
 )
@@ -57,8 +59,23 @@ def test_get_sid_challenge_parses_xml():
     assert challenge == "challenge456"
 
 
+def test_calculate_md5_response():
+    """Test legacy MD5 challenge response calculation."""
+    response = _calculate_md5_response("1234567z", "pass")
+    assert response == "1234567z-b53c0312b4595ff6e50b6f08c62e6d8e"
+
+
+def test_calculate_pbkdf2_response():
+    """Test PBKDF2 (version 2) challenge response calculation."""
+    challenge = "2$10$01020304$10$05060708"
+    response = _calculate_pbkdf2_response(challenge, "pass")
+    assert response == (
+        "05060708$93fc69bd26ffc00be4e1b324cb63999d76354c042281c1c384e92c84c83a2d53"
+    )
+
+
 def test_login_success_with_challenge_flow():
-    """Test login path that requires a challenge response."""
+    """Test login path that requires a legacy MD5 challenge response."""
     responses = [
         _Response(content=_sid_response_xml(INVALID_SID, "challenge123")),
         _Response(content=_sid_response_xml("validsid", "unused")),
@@ -72,7 +89,36 @@ def test_login_success_with_challenge_flow():
         client._login()  # noqa: SLF001
 
     assert client.sid == "validsid"
-    assert "response=" in get_request.call_args_list[1].args[0]
+    assert (
+        get_request.call_args_list[0].args[0]
+        == "http://fritz.box/login_sid.lua?version=2"
+    )
+    assert "response=challenge123-" in get_request.call_args_list[1].args[0]
+
+
+def test_login_success_with_pbkdf2_challenge_flow():
+    """Test login path that requires a PBKDF2 (v2) challenge response."""
+    responses = [
+        _Response(content=_sid_response_xml(INVALID_SID, "2$10$01020304$10$05060708")),
+        _Response(content=_sid_response_xml("validsid", "unused")),
+    ]
+
+    with patch(
+        "custom_components.ha_fritzprofiles.fritz_profile_switch.requests.get",
+        side_effect=responses,
+    ) as get_request:
+        client = FritzProfileSwitch("http://fritz.box", "user", "pass")
+        client._login()  # noqa: SLF001
+
+    assert client.sid == "validsid"
+    assert (
+        get_request.call_args_list[0].args[0]
+        == "http://fritz.box/login_sid.lua?version=2"
+    )
+    assert (
+        "response=05060708$93fc69bd26ffc00be4e1b324cb63999d76354c042281c1c384e92c84c83a2d53"
+        in get_request.call_args_list[1].args[0]
+    )
 
 
 def test_login_invalid_credentials():
