@@ -142,16 +142,15 @@ class FritzProfileSwitch:
 
     def _login(self):
         """Login and return session id."""
-        sid, challenge = _get_sid_challenge(self.url + "/login_sid.lua")
+        sid, challenge = _get_sid_challenge(self.url + "/login_sid.lua?version=2")
         if sid == INVALID_SID:
-            md5 = hashlib.md5()
-            md5.update(challenge.encode("utf-16le"))
-            md5.update("-".encode("utf-16le"))
-            md5.update(self.password.encode("utf-16le"))
-            response = challenge + "-" + md5.hexdigest()
+            if challenge.startswith("2$"):
+                response = _calculate_pbkdf2_response(challenge, self.password)
+            else:
+                response = _calculate_md5_response(challenge, self.password)
             url = (
                 self.url
-                + "/login_sid.lua?username="
+                + "/login_sid.lua?version=2&username="
                 + self.user
                 + "&response="
                 + response
@@ -176,6 +175,28 @@ class FritzProfileSwitch:
         response.raise_for_status()
         _LOGGER.info("Logged out")
         self.sid = INVALID_SID
+
+
+def _calculate_pbkdf2_response(challenge: str, password: str) -> str:
+    """Calculate response for a PBKDF2 (version 2) challenge."""
+    challenge_parts = challenge.split("$")
+    iter1 = int(challenge_parts[1])
+    salt1 = bytes.fromhex(challenge_parts[2])
+    iter2 = int(challenge_parts[3])
+    salt2 = bytes.fromhex(challenge_parts[4])
+
+    hash1 = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt1, iter1)
+    hash2 = hashlib.pbkdf2_hmac("sha256", hash1, salt2, iter2)
+    return f"{challenge_parts[4]}${hash2.hex()}"
+
+
+def _calculate_md5_response(challenge: str, password: str) -> str:
+    """Calculate response for a legacy MD5 (version 1) challenge."""
+    md5 = hashlib.md5()
+    md5.update(challenge.encode("utf-16le"))
+    md5.update("-".encode("utf-16le"))
+    md5.update(password.encode("utf-16le"))
+    return challenge + "-" + md5.hexdigest()
 
 
 def _get_sid_challenge(url):
