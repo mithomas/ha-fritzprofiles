@@ -1,0 +1,21 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Slechts één instantie is toegestaan."
+    },
+    "error": {
+      "auth": "Gebruikersnaam/wachtwoord is onjuist."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "password": "Wachtwoord",
+          "url": "URL",
+          "username": "Gebruikersnaam"
+        },
+        "description": "Als je hulp nodig hebt bij de configuratie, bekijk dan de documentatie op {docs_url}.",
+        "title": "FRITZ!Box-toegangsprofielen"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Une seule instance est autorisée."
+    },
+    "error": {
+      "auth": "Nom d'utilisateur ou mot de passe incorrect."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "password": "Mot de passe",
+          "url": "URL",
+          "username": "Nom d'utilisateur"
+        },
+        "description": "Si vous avez besoin d'aide pour la configuration, consultez la documentation sur {docs_url}.",
+        "title": "Profils d'accès FRITZ!Box"
+      }
+    }
+  }
+}
