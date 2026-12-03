@@ -1,4 +1,4 @@
-"""Client library for AVM FRITZ!Box device access profiles.
+"""Client library for FRITZ!Box device access profiles.
 
 Parses kids_userlist.lua and loads the whole list in one call.
 

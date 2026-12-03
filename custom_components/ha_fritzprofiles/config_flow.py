@@ -1,4 +1,4 @@
-"""Adds config flow for AVM FRITZ!Box device access profiles."""
+"""Adds config flow for FRITZ!Box device access profiles."""
 
 from homeassistant import config_entries
 import requests

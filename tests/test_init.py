@@ -1,4 +1,4 @@
-"""Test AVM FRITZ!Box Access Profiles setup process."""
+"""Test FRITZ!Box Device Access Profiles setup process."""
 
 from unittest.mock import AsyncMock, patch
 
