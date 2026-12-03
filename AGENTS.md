@@ -19,7 +19,7 @@
 
 ## Coding Style & Naming Conventions
 
-- Python 3.13+ (see `setup.cfg`).
+- Python 3.14+ (see `setup.cfg`).
 - Format with `ruff format` (line length 88) and lint with `ruff check` (config in `pyproject.toml`).
 - Follow existing naming: `snake_case` for functions/vars, `PascalCase` for classes.
 - Keep changes focused; avoid reformatting unrelated files.
