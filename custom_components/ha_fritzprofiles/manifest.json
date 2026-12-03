@@ -1,6 +1,6 @@
 {
   "domain": "ha_fritzprofiles",
-  "name": "AVM FRITZ!Box Device Access Profiles",
+  "name": "FRITZ!Box Device Access Profiles",
   "codeowners": ["@mithomas"],
   "config_flow": true,
   "dependencies": [],

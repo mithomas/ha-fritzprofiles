@@ -1,4 +1,4 @@
-"""Data update coordinator for AVM FRITZ!Box device access profiles."""
+"""Data update coordinator for FRITZ!Box device access profiles."""
 
 from collections import Counter
 from datetime import timedelta

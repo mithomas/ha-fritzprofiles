@@ -1,4 +1,4 @@
-"""Custom integration for AVM FRITZ!Box device access profiles in Home Assistant.
+"""Custom integration for FRITZ!Box device access profiles in Home Assistant.
 
 For more details about this integration, please see https://github.com/mithomas/ha-fritzprofiles
 """
@@ -39,7 +39,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         hass, client=FritzProfileSwitch(url, username, password)
     )
 
-    # Wait a bit so login doesn't clash with the AVM FRITZ!SmartHome integration
+    # Wait a bit so login doesn't clash with the FRITZ!SmartHome integration
     # (which is likely also installed). Running at the same time causes the
     # other one to timeout during HA start-up, requiring manual intervention.
     # This means longer setup and start-up time here.

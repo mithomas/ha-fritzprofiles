@@ -1,4 +1,4 @@
-"""Global fixtures for AVM FRITZ!Box Access Profiles integration."""
+"""Global fixtures for FRITZ!Box Device Access Profiles integration."""
 
 from unittest.mock import patch
 

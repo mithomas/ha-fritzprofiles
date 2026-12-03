@@ -1,7 +1,7 @@
-"""Constants for AVM FRITZ!Box Device Access Profiles."""
+"""Constants for FRITZ!Box Device Access Profiles."""
 
 # Base component constants
-NAME = "AVM FRITZ!Box Device Access Profiles"
+NAME = "FRITZ!Box Device Access Profiles"
 DOMAIN = "ha_fritzprofiles"
 VERSION = "0.0.1"
 

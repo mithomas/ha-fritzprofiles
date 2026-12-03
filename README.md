@@ -1,4 +1,4 @@
-# AVM FRITZ!Box Access Profiles
+# FRITZ!Box Device Access Profiles
 
 [![GitHub Release][releases-shield]][releases]
 [![License][license-shield]](LICENSE)
@@ -24,7 +24,7 @@ Switch your FRITZ!Box device access profiles from Home Assistant.
 
 1. [Install HACS](https://hacs.xyz/docs/setup/prerequisites/).
 2. Add `https://github.com/mithomas/ha-fritzprofiles/` [as a custom repository](https://hacs.xyz/docs/setup/prerequisites/)
-3. In the HA UI go to "Configuration" -> "Integrations" click "+" and search for "AVM FRITZ!Box Access Profiles", enter url, user and password to access your FRITZ!Box.
+3. In the HA UI go to "Configuration" -> "Integrations" click "+" and search for "FRITZ!Box Device Access Profiles", enter url, user and password to access your FRITZ!Box.
 
 ### Manually
 
@@ -34,7 +34,7 @@ Switch your FRITZ!Box device access profiles from Home Assistant.
 4. Download _all_ the files from the `custom_components/https://github.com/mithomas/ha-fritzprofiles/` directory (folder) in this repository.
 5. Place the files you downloaded in the new directory (folder) you created.
 6. Restart Home Assistant
-7. In the HA UI go to "Configuration" -> "Integrations" click "+" and search for "AVM FRITZ!Box Access Profiles", enter url, user and password to access your FRITZ!Box.
+7. In the HA UI go to "Configuration" -> "Integrations" click "+" and search for "FRITZ!Box Device Access Profiles", enter url, user and password to access your FRITZ!Box.
 
 ## Usage
 
@@ -52,7 +52,7 @@ This integration uses the device name (as defined in your FRITZ!Box) as the devi
 
 It can be that a device name is used more then once in your FRITZ!Box, usually when it is/was connected both via WIFI & cable LAN: Each network adapter has its own MAC address and as such a dedicated entry in your network device list.
 
-In such a case simply [rename](https://en.avm.de/service/knowledge-base/dok/FRITZ-Box-7590/791_Network-device-cannot-be-renamed/) them so that their names are different and wait for the next synchronization (may take up to 1 hour) or restart Home Assistant.
+In such a case simply [rename](https://fritz.com/en/apps/knowledge-base/fritz-box-7490/791_Network-device-cannot-be-renamed-in-the-FRITZ-Box) them so that their names are different and wait for the next synchronization (may take up to 1 hour) or restart Home Assistant.
 
 ### What is my user name?
 
@@ -70,7 +70,7 @@ The FRITZ!Box changes the device id on the respective form, depending on whether
 
 Web scraping is slow and places a significant load on the FRITZ!Box, so there needs to be balance between timeliness and resource consumption.
 
-### Why not integrate this into the official [AVM FRITZ!Box Tools](https://www.home-assistant.io/integrations/fritz/) integration?
+### Why not integrate this into the official [FRITZ!Box Tools](https://www.home-assistant.io/integrations/fritz/) integration?
 
 Web scraping is not allowed for core integrations, see [ADR-0004](https://github.com/home-assistant/architecture/blob/master/adr/0004-webscraping.md). Unfortunately setting the device profile is not part of any API offered by the FRITZ!Box so far.
 
