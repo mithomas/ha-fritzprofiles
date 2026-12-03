@@ -63,9 +63,10 @@ class FritzProfileSwitch:
 
     def _load_device_profiles(self):
         devices = []
+        profiles_by_id = {}
 
         html = lxml.html.fromstring(self._load_device_profile_rawdata())
-        for i, row in enumerate(html.xpath('//table[@id="uiDevices"]/tr')):
+        for row in html.xpath('//table[@id="uiDevices"]/tr'):
             cell = row.xpath("td")
 
             if not _is_data_cell(cell):
@@ -82,7 +83,7 @@ class FritzProfileSwitch:
             device_id = select[0].xpath("@name")[0].split(":")[1]
             profile = select[0].xpath("option[@selected]/@value")[0]
 
-            if i == 1:  # profiles look the same for each device
+            if not profiles_by_id:  # profiles look the same for each device
                 profiles_by_id = {
                     o.get("value"): o.text_content() for o in select[0].xpath("option")
                 }
