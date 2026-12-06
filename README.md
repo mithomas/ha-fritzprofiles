@@ -20,11 +20,23 @@ Switch your FRITZ!Box device access profiles from Home Assistant.
 
 ## Installation
 
-### Via HACS (preferred)
+### Via Marketplace / HACS (preferred)
+
+#### Home Assistant 2026.11 and newer (Marketplace)
+
+Starting with Home Assistant 2026.11, HACS is built into Home Assistant as the [Marketplace](https://www.home-assistant.io/integrations/marketplace/).
+
+1. In the HA UI, go to "Settings" -> "Marketplace".
+2. Click "Add from link" in the top right corner, enter `https://github.com/mithomas/ha-fritzprofiles/` as the GitHub link, and click "Add".
+3. Find "FRITZ!Box Device Access Profiles" in the Marketplace and click "Install".
+4. In the HA UI, go to "Settings" -> "Devices & services", click "+ Add integration", search for "FRITZ!Box Device Access Profiles", and enter the URL, user, and password to access your FRITZ!Box.
+
+#### Older Home Assistant versions (HACS)
 
 1. [Install HACS](https://hacs.xyz/docs/setup/prerequisites/).
-2. Add `https://github.com/mithomas/ha-fritzprofiles/` [as a custom repository](https://hacs.xyz/docs/setup/prerequisites/)
-3. In the HA UI go to "Configuration" -> "Integrations" click "+" and search for "FRITZ!Box Device Access Profiles", enter url, user and password to access your FRITZ!Box.
+2. In the HA UI, open "HACS" from the sidebar and add `https://github.com/mithomas/ha-fritzprofiles/` [as a custom repository](https://hacs.xyz/docs/faq/custom_repositories/).
+3. Install "FRITZ!Box Device Access Profiles" in HACS and restart Home Assistant.
+4. In the HA UI, go to "Settings" -> "Devices & services" (or "Configuration" -> "Integrations" in older versions), click "+" and search for "FRITZ!Box Device Access Profiles", and enter the URL, user, and password to access your FRITZ!Box.
 
 ### Manually
 
@@ -34,7 +46,7 @@ Switch your FRITZ!Box device access profiles from Home Assistant.
 4. Download _all_ the files from the `custom_components/https://github.com/mithomas/ha-fritzprofiles/` directory (folder) in this repository.
 5. Place the files you downloaded in the new directory (folder) you created.
 6. Restart Home Assistant
-7. In the HA UI go to "Configuration" -> "Integrations" click "+" and search for "FRITZ!Box Device Access Profiles", enter url, user and password to access your FRITZ!Box.
+7. In the HA UI, go to "Settings" -> "Devices & services" (or "Configuration" -> "Integrations" in older versions), click "+ Add integration" (or "+"), search for "FRITZ!Box Device Access Profiles", and enter the URL, user, and password to access your FRITZ!Box.
 
 ## Usage
 
