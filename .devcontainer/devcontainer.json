@@ -3,7 +3,7 @@
   "image": "mcr.microsoft.com/devcontainers/python:3.13-bookworm",
   "name": "AVM FRITZ!Box Access Profiles integration development",
   "appPort": ["9123:8123"],
-  "postCreateCommand": "pip3 install --user -r requirements_test.txt",
+  "postCreateCommand": "pip3 install --user -r requirements_test.txt && prek install",
   "customizations": {
     "vscode": {
       "settings": {

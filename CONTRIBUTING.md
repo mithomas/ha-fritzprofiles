@@ -85,9 +85,13 @@ your changes to the integration.
 You can use the [prek](https://github.com/pre-commit/prek) settings included in the
 repository to have code style and linting checks.
 
-With the `prek` tool already installed, you can run the checks locally.
+With the `prek` tool already installed, you can set up the Git pre-commit hook to run checks automatically before each commit:
 
-You can run the tests on all repository files with the command:
+```console
+$ prek install
+```
+
+You can also run the checks manually on all repository files with the command:
 
 ```console
 $ prek run --all-files

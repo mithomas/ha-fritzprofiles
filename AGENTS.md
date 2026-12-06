@@ -9,9 +9,10 @@
 
 ## Build, Test, and Development Commands
 
-- Create a venv and install test deps:
+- Create a venv, install test deps, and set up Git pre-commit hooks:
   - `python3 -m venv venv && source venv/bin/activate`
   - `pip install -r requirements_test.txt`
+  - `prek install`
 - Run tests (uses pytest config from `setup.cfg`):
   - `pytest --durations=10 --cov-report term-missing --cov=custom_components.ha_fritzprofiles tests`
 - Run pre-commit checks (if installed):
@@ -55,7 +56,7 @@
 ## Commit & Pull Request Guidelines
 
 - Recent commits often use short, descriptive prefixes (e.g., `build(deps): …`, `Add …`, `Fix …`).
-- Create a branch from `master`, update docs when behavior changes, and ensure ruff + tests pass.
+- Create a branch from `master`, update docs when behavior changes, and ensure `prek run --all-files` + tests pass before committing.
 - PRs should include a clear description, steps to test, and link any related issues.
 
 ## Security & Configuration Tips
