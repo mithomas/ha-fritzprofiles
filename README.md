@@ -18,6 +18,19 @@ Switch your FRITZ!Box device access profiles from Home Assistant.
 | -------- | -------------------------------------------------------------------- |
 | `select` | Show current access profile per network device and select a new one. |
 
+## ⚠️ FRITZ!OS Compatibility (< 8.5 only)
+
+This integration is **only compatible with FRITZ!OS versions below 8.5**.
+
+With FRITZ!OS 8.5, FRITZ! (formerly AVM) changed the layout of the filter page. Since this integration relies on web scraping, adapting it would require updating the scraper, which is not planned.
+
+For **FRITZ!OS 8.5 and newer**, you can use the fork [darth-hp/ha-fritzprofiles](https://github.com/darth-hp/ha-fritzprofiles), which uses a newly introduced API instead of web scraping (making it faster and more efficient as well).
+
+**Migrating to the fork:**
+
+- You must first remove this integration and remove this repository (`mithomas/ha-fritzprofiles`) from Marketplace / HACS before adding the fork.
+- Existing entities cannot be reused, so any automations, scripts, and dashboards referencing them will need to be updated manually.
+
 ## Installation
 
 ### Via Marketplace / HACS (preferred)
