@@ -17,8 +17,6 @@ from custom_components.ha_fritzprofiles.fritz_profile_switch import (
     FritzProfileDeviceData,
 )
 
-pytest_plugins = "pytest_homeassistant_custom_component"
-
 
 # This fixture is used to prevent HomeAssistant from attempting to create and
 # dismiss persistent notifications. These calls would fail without this fixture
@@ -33,10 +31,9 @@ def skip_notifications_fixture():
         yield
 
 
-@pytest.fixture(autouse=True)
-def enable_custom_integrations_fixture(enable_custom_integrations):
-    """Enable custom integrations for tests."""
-    return
+@pytest.fixture(autouse=True, scope="session")
+def mock_bluetooth_adapters():
+    """Skip upstream Bluetooth adapter mocks (integration does not use Bluetooth)."""
 
 
 # This fixture, when used, will result in calls to load_device_profiles to return
